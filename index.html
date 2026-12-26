@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambroise Leenhardt - Programmeur graphique</title>
+<style>
+  :root { --fond:#10131a; --carte:#181d27; --texte:#e8eaf0; --doux:#9aa3b5; --accent:#5ec8e5; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--fond); color:var(--texte); font:17px/1.6 system-ui, sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:48px 20px; }
+  h1 { font-size:2.2rem; line-height:1.2; }
+  h2 { font-size:1.4rem; margin-bottom:8px; }
+  a { color:var(--accent); }
+  header { margin-bottom:40px; }
+  .role { color:var(--accent); font-size:1.15rem; margin:6px 0; }
+  section { background:var(--carte); border-radius:12px; padding:24px; margin-bottom:24px; }
+  .media { aspect-ratio:16/9; border:2px dashed #39435a; border-radius:8px; display:flex;
+           align-items:center; justify-content:center; color:var(--doux); margin:16px 0;
+           text-align:center; padding:12px; overflow:hidden; }
+  video, img { width:100%; border-radius:8px; display:block; margin:16px 0; }
+  .tags { color:var(--doux); font-size:.9rem; }
+  ul { padding-left:20px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Ambroise Leenhardt</h1>
+    <p class="role">Programmeur graphique / Artiste technique</p>
+    <p>Étudiant en programmation de jeux vidéo à Créajeux (Nîmes). Je recherche un stage de 6 mois à partir de janvier 2027.</p>
+    <p><a href="mailto:leenhardt.ambroise@gmail.com">leenhardt.ambroise@gmail.com</a> · <a href="https://github.com/LvL01-dev">GitHub</a></p>
+  </header>
+
+  <section>
+    <h2>CubeEngine : moteur 3D en C++ et Vulkan</h2>
+    <p class="tags">C++ · Vulkan · ECS · ImGui · projet personnel</p>
+    <!-- Remplace le bloc ci-dessous par : <video src="media/cubeengine.mp4" controls muted loop></video> -->
+    <div class="media">Vidéo de l'éditeur (20 à 40 s)</div>
+    <ul>
+      <li>Architecture ECS et éditeur intégré</li>
+      <li>Système de shaders et de matériaux, avec réflexion SPIR-V</li>
+      <li>Compute shader affiché sur un matériau</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Océan FFT</h2>
+    <p class="tags">Unity · shaders · compute shaders</p>
+    <!-- <video src="media/ocean.mp4" controls muted loop></video> -->
+    <div class="media">Vidéo de l'océan, en surface puis sous l'eau</div>
+    <p>Basé en grande partie sur le projet open source <a href="https://github.com/gasgiant/FFT-Ocean">gasgiant/FFT-Ocean</a>, dont j'ai modifié le code par endroits.</p>
+    <p>Ma part : shaders de l'océan, transparence, post-process sous-marin et flottabilité.</p>
+  </section>
+
+  <section>
+    <h2>Fish n'Ship (2026)</h2>
+    <p class="tags">Unity · PC · projet de groupe</p>
+    <!-- <img src="media/fishnship.jpg" alt="Capture de Fish n'Ship"> -->
+    <div class="media">Captures du jeu</div>
+    <p>Jeu d'exploration en coopération.</p>
+    <p>Ma part : shader de l'océan, post-process sous-marin, outil convertissant une heightmap en SDF pour les vagues côtières, compute shaders et matériaux.</p>
+  </section>
+</main>
+</body>
+</html>
