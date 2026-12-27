@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples CubeEngine - Ambroise Leenhardt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="banniere">
+    <h1>Samples</h1>
+    <p class="role">Ce que CubeEngine sait faire</p>
+    <nav><a href="cubeengine.html">← Retour à CubeEngine</a><a href="index.html">Sommaire</a></nav>
+  </header>
+<main>
+  <div class="galerie">
+    <article class="sample">
+      <video src="Media/samples/bloom.mp4" controls muted loop playsinline preload="metadata"></video>
+      <h3>Bloom</h3>
+      <p class="tags">Post-process</p>
+      <p>Prefilter, downsampling puis upsampling, et tonemapping.</p>
+    </article>
+    <article class="sample">
+      <video src="Media/samples/gerstner.mp4" controls muted loop playsinline preload="metadata"></video>
+      <h3>Océan Gerstner</h3>
+      <p class="tags">Vertex shader</p>
+      <p>Somme de vagues de Gerstner sur un mesh avec Level of Detail (LOD).</p>
+    </article>
+    <article class="sample">
+      <video src="Media/samples/boids.mp4" controls muted loop playsinline preload="metadata"></video>
+      <h3>Boids</h3>
+      <p class="tags">Compute</p>
+      <p>Nuée simulée sur GPU avec une spatial grid.</p>
+    </article>
+    <article class="sample">
+      <video src="Media/samples/gravite.mp4" controls muted loop playsinline preload="metadata"></video>
+      <h3>Gravité</h3>
+      <p class="tags">Compute</p>
+      <p>Particules attirées par un centre, simulées à fixed timestep.</p>
+    </article>
+  </div>
+</main>
+<script src="medias.js"></script>
+</body>
+</html>

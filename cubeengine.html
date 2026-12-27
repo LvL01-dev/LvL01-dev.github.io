@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CubeEngine - Ambroise Leenhardt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="banniere">
+    <h1>CubeEngine</h1>
+    <p class="role">Projet personnel · moteur 3D en C++ et Vulkan</p>
+    <nav><a href="index.html">← Retour au sommaire</a><a class="bouton" href="samples.html">Voir les samples →</a></nav>
+  </header>
+<main>
+  <section>
+    <img src="Media/editor.png" alt="Éditeur de CubeEngine">
+    <div class="texte">
+    <h3>Un moteur 3D en C++ et Vulkan</h3>
+    <p class="tags">C++ · Vulkan · GLSL · ECS · ImGui</p>
+    <p>Un moteur avec son éditeur, développé seul : Hierarchy, Inspector, Content Browser, undo/redo,
+       hot-reload des scripts C++ et build du jeu.</p>
+    </div>
+  </section>
+
+  <section>
+    <video src="Media/cubeengine/ocean.mp4" controls muted loop playsinline preload="metadata"></video>
+    <div class="texte">
+    <h3>Océan procédural</h3>
+    <ul>
+      <li>Somme de vagues de Gerstner dans le vertex shader, avec normales analytiques</li>
+      <li>Mesh en anneaux avec Level of Detail (LOD) pour un océan infini</li>
+      <li>Fresnel, foam sur les crêtes et transparence</li>
+    </ul>
+    </div>
+  </section>
+
+  <section>
+    <video src="Media/cubeengine/compute.mp4" controls muted loop playsinline preload="metadata"></video>
+    <div class="texte">
+    <h3>Compute shaders</h3>
+    <ul>
+      <li>Dispatch depuis les scripts C++, avec buffers, images et push constants</li>
+      <li>Particules en gravité simulées sur GPU, à fixed timestep, avec double buffering</li>
+      <li>Boids avec une spatial grid construite en compute</li>
+      <li>Résultat d'un compute utilisable comme texture dans un matériau</li>
+    </ul>
+    <details><summary>Voir un extrait</summary><pre><code>update.dispatch(ComputeCall()
+    .buffer(0, particles[currentParticles])
+    .buffer(1, particles[next])
+    .push(params)
+    .threads(count));</code></pre></details>
+    </div>
+  </section>
+
+  <section>
+    <video src="Media/cubeengine/postprocess.mp4" controls muted loop playsinline preload="metadata"></video>
+    <div class="texte">
+    <h3>Post-process</h3>
+    <ul>
+      <li>Chaîne de passes décrite dans un fichier <code>.postfx</code>, réglable dans l'Inspector</li>
+      <li>Bloom (prefilter, downsampling puis upsampling) et tonemapping</li>
+    </ul>
+    </div>
+  </section>
+
+  <section>
+    <video src="Media/cubeengine/pipelines.mp4" controls muted loop playsinline preload="metadata"></video>
+    <div class="texte">
+    <h3>Pipelines de rendu</h3>
+    <ul>
+      <li>Cache de pipelines par shader : opaque, transparent, skybox et post-process</li>
+      <li>Descriptor set layouts et push constants déduits du shader avec SPIRV-Reflect</li>
+      <li>Bindless textures</li>
+      <li>Render queues (Background, Geometry, Skybox, Transparent, PostProcess)</li>
+      <li>Instancing et GPU profiling</li>
+    </ul>
+    </div>
+  </section>
+
+  <section>
+    <video src="Media/cubeengine/materiaux.mp4" controls muted loop playsinline preload="metadata"></video>
+    <div class="texte">
+    <h3>Shaders et matériaux</h3>
+    <ul>
+      <li>Format <code>.shader</code> maison : un fichier pour les propriétés, le vertex et le fragment, avec <code>#include</code></li>
+      <li>Les propriétés déclarées apparaissent dans l'Inspector (sliders, color pickers, textures)</li>
+      <li>Materials sérialisés, avec preview, modifiables depuis les scripts</li>
+      <li>Hot-reload des shaders</li>
+    </ul>
+    <details><summary>Voir un extrait</summary><pre><code>Properties
+{
+    [Header(Color)]
+    baseColor("Base Color", Color)
+    shininess("Shininess", Range(1, 256))
+    [Header(Textures)]
+    normalTexture("Normal", 2D)
+}</code></pre></details>
+    </div>
+  </section>
+</main>
+<script src="medias.js"></script>
+</body>
+</html>

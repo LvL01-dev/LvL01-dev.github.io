@@ -4,63 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ambroise Leenhardt - Programmeur graphique</title>
-<style>
-  :root { --fond:#10131a; --carte:#181d27; --texte:#e8eaf0; --doux:#9aa3b5; --accent:#5ec8e5; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--fond); color:var(--texte); font:17px/1.6 system-ui, sans-serif; }
-  main { max-width:860px; margin:0 auto; padding:48px 20px; }
-  h1 { font-size:2.2rem; line-height:1.2; }
-  h2 { font-size:1.4rem; margin-bottom:8px; }
-  a { color:var(--accent); }
-  header { margin-bottom:40px; }
-  .role { color:var(--accent); font-size:1.15rem; margin:6px 0; }
-  section { background:var(--carte); border-radius:12px; padding:24px; margin-bottom:24px; }
-  .media { aspect-ratio:16/9; border:2px dashed #39435a; border-radius:8px; display:flex;
-           align-items:center; justify-content:center; color:var(--doux); margin:16px 0;
-           text-align:center; padding:12px; overflow:hidden; }
-  video, img { width:100%; border-radius:8px; display:block; margin:16px 0; }
-  .tags { color:var(--doux); font-size:.9rem; }
-  ul { padding-left:20px; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<main>
-  <header>
+<body class="sommaire-page">
+  <header class="banniere">
     <h1>Ambroise Leenhardt</h1>
     <p class="role">Programmeur graphique / Artiste technique</p>
-    <p>Étudiant en programmation de jeux vidéo à Créajeux (Nîmes). Je recherche un stage de 6 mois à partir de janvier 2027.</p>
-    <p><a href="mailto:leenhardt.ambroise@gmail.com">leenhardt.ambroise@gmail.com</a> · <a href="https://github.com/LvL01-dev">GitHub</a></p>
+    <p>Étudiant en programmation de jeux vidéo à Créajeux (Nîmes).</p>
+    <p><a href="mailto:leenhardt.ambroise@gmail.com">leenhardt.ambroise@gmail.com</a> · <a href="https://github.com/LvL01-dev">GitHub</a> · <a href="Media/Ambroise%20LEENHARDT.pdf">Mon CV</a></p>
   </header>
-
-  <section>
-    <h2>CubeEngine : moteur 3D en C++ et Vulkan</h2>
-    <p class="tags">C++ · Vulkan · ECS · ImGui · projet personnel</p>
-    <!-- Remplace le bloc ci-dessous par : <video src="media/cubeengine.mp4" controls muted loop></video> -->
-    <video src="Media/cubeengine.mp4" controls muted loop></video>
+<main class="sommaire">
+  <section class="accroche">
+    <video src="Media/demo.mp4" poster="Media/cubeengine.jpg" autoplay muted loop playsinline controls></video>
     <ul>
-      <li>Architecture ECS et éditeur intégré</li>
-      <li>Système de shaders et de matériaux, avec réflexion SPIR-V</li>
-      <li>Compute shader affiché sur un matériau</li>
+      <li><strong>Moteur 3D C++ / Vulkan</strong> développé seul</li>
+      <li><strong>Shaders et compute</strong> Océan, particules GPU, post-process</li>
+      <li><strong>Stage de 6 mois</strong> à partir de janvier 2027</li>
     </ul>
   </section>
 
-  <section>
-    <h2>Océan FFT</h2>
-    <p class="tags">Unity · shaders · compute shaders</p>
-    <!-- <video src="media/ocean.mp4" controls muted loop></video> -->
-    <video src="Media/ocean.mp4" controls muted loop></video>
-    <p>Basé en grande partie sur le projet open source <a href="https://github.com/gasgiant/FFT-Ocean">gasgiant/FFT-Ocean</a>, dont j'ai modifié le code par endroits.</p>
-    <p>Ma part : shaders de l'océan, transparence, post-process sous-marin et flottabilité.</p>
-  </section>
+  <h2>Projet personnel</h2>
+  <a class="carte large" href="cubeengine.html">
+    <img src="Media/cubeengine.jpg" alt="CubeEngine">
+    <div>
+      <h3>CubeEngine</h3>
+      <p class="tags">C++ · Vulkan · en cours</p>
+      <p>Un moteur 3D créé depuis zéro pour comprendre en profondeur le pipeline de rendu : matériaux, compute shaders, post-process, océan procédural.</p>
+    </div>
+  </a>
 
-  <section>
-    <h2>Fish n'Ship (2026)</h2>
-    <p class="tags">Unity · PC · projet de groupe</p>
-    <!-- <img src="media/fishnship.jpg" alt="Capture de Fish n'Ship"> -->
-    <img src="Media/fishnship.png" alt="Capture de Fish n'Ship">
-    <p>Jeu d'exploration en coopération.</p>
-    <p>Ma part : shader de l'océan, post-process sous-marin, outil convertissant une heightmap en SDF pour les vagues côtières, compute shaders et matériaux.</p>
-  </section>
+  <h2>Projets de groupe</h2>
+  <div class="cartes">
+    <a class="carte" href="fishnship.html">
+      <img src="Media/fishnship.jpg" alt="Fish n'Ship">
+      <h3>Fish n'Ship <span class="tags">2026</span></h3>
+      <p class="tags">Unity · PC</p>
+      <p>Jeu d'exploration en coopération.</p>
+      <p class="part"><strong>Ma part :</strong> Shader d'océan, post-process sous-marin, SDF</p>
+    </a>
+    <a class="carte" href="godbreak.html">
+      <img src="Media/godbreak.jpg" alt="GodBreak">
+      <h3>GodBreak <span class="tags">2025</span></h3>
+      <p class="tags">C++ · SFML · PC</p>
+      <p>Jeu 2D bac à sable et aventure.</p>
+      <p class="part"><strong>Ma part :</strong> Boss, particules, eau, lumière dynamique</p>
+    </a>
+    <a class="carte" href="niva.html">
+      <img src="Media/niva.jpg" alt="Niva">
+      <h3>Niva <span class="tags">2024</span></h3>
+      <p class="tags">C · CSFML · PC</p>
+      <p>Jeu die and retry.</p>
+      <p class="part"><strong>Ma part :</strong> Niveaux, boss, entité volante</p>
+    </a>
+  </div>
 </main>
+<script src="medias.js"></script>
 </body>
 </html>
